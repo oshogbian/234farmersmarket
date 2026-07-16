@@ -1,0 +1,134 @@
+[
+  {
+    "id": "smoked-catfish",
+    "name": "Smoked Catfish",
+    "category": "proteins",
+    "price": 8500,
+    "weightKg": 1,
+    "weightLabel": "1 kg",
+    "description": "Premium smoked catfish, traditionally prepared and vacuum sealed.",
+    "image": "/images/products/smoked-catfish.svg",
+    "color": "#8B6914"
+  },
+  {
+    "id": "stockfish",
+    "name": "Stockfish",
+    "category": "proteins",
+    "price": 12000,
+    "weightKg": 1,
+    "weightLabel": "1 kg",
+    "description": "Authentic Norwegian stockfish, dried to perfection for rich flavour.",
+    "image": "/images/products/stockfish.svg",
+    "color": "#C4A574"
+  },
+  {
+    "id": "crayfish",
+    "name": "Crayfish",
+    "category": "proteins",
+    "price": 6000,
+    "weightKg": 1,
+    "weightLabel": "1 kg",
+    "description": "Ground crayfish powder — essential for African soups and stews.",
+    "image": "/images/products/crayfish.svg",
+    "color": "#E07B39"
+  },
+  {
+    "id": "dried-peppers",
+    "name": "Dried Peppers",
+    "category": "spices",
+    "price": 3500,
+    "weightKg": 0.5,
+    "weightLabel": "500 g",
+    "description": "Sun-dried scotch bonnet and bell peppers for authentic heat.",
+    "image": "/images/products/dried-peppers.svg",
+    "color": "#C0392B"
+  },
+  {
+    "id": "garri",
+    "name": "Garri (Yellow)",
+    "category": "staples",
+    "price": 4500,
+    "weightKg": 2,
+    "weightLabel": "2 kg",
+    "description": "Fine yellow garri, a staple for eba and soaking.",
+    "image": "/images/products/garri.svg",
+    "color": "#F4D03F"
+  },
+  {
+    "id": "palm-oil",
+    "name": "Red Palm Oil",
+    "category": "oils",
+    "price": 5500,
+    "weightKg": 1,
+    "weightLabel": "1 L",
+    "description": "Unrefined red palm oil for authentic African cooking.",
+    "image": "/images/products/palm-oil.svg",
+    "color": "#E74C3C"
+  },
+  {
+    "id": "locust-beans",
+    "name": "Locust Beans (Iru)",
+    "category": "spices",
+    "price": 4000,
+    "weightKg": 0.5,
+    "weightLabel": "500 g",
+    "description": "Fermented locust beans — the secret umami in African cuisine.",
+    "image": "/images/products/locust-beans.svg",
+    "color": "#5D4037"
+  },
+  {
+    "id": "plantain-chips",
+    "name": "Plantain Chips",
+    "category": "snacks",
+    "price": 2500,
+    "weightKg": 0.3,
+    "weightLabel": "300 g",
+    "description": "Crispy, lightly salted plantain chips made from ripe plantains.",
+    "image": "/images/products/plantain-chips.svg",
+    "color": "#F39C12"
+  },
+  {
+    "id": "dried-fish",
+    "name": "Dried Tilapia",
+    "category": "proteins",
+    "price": 7500,
+    "weightKg": 1,
+    "weightLabel": "1 kg",
+    "description": "Whole dried tilapia, perfect for pepper soup and stews.",
+    "image": "/images/products/dried-fish.svg",
+    "color": "#A0522D"
+  },
+  {
+    "id": "groundnut-oil",
+    "name": "Groundnut Oil",
+    "category": "oils",
+    "price": 4800,
+    "weightKg": 1,
+    "weightLabel": "1 L",
+    "description": "Cold-pressed groundnut oil with a rich, nutty flavour.",
+    "image": "/images/products/groundnut-oil.svg",
+    "color": "#D4AC0D"
+  },
+  {
+    "id": "ofada-rice",
+    "name": "Ofada Rice",
+    "category": "staples",
+    "price": 6500,
+    "weightKg": 2,
+    "weightLabel": "2 kg",
+    "description": "Local Ofada rice with its distinctive aroma and texture.",
+    "image": "/images/products/ofada-rice.svg",
+    "color": "#E8DAEF"
+  },
+  {
+    "id": "chin-chin",
+    "name": "Chin Chin",
+    "category": "snacks",
+    "price": 3000,
+    "weightKg": 0.5,
+    "weightLabel": "500 g",
+    "description": "Crunchy African chin chin — a beloved party snack.",
+    "image": "/images/products/chin-chin.svg",
+    "color": "#F5B041"
+  }
+]
