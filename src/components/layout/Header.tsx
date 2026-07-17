@@ -14,7 +14,7 @@ const navLinks = [
 ]
 
 export function Header() {
-  const totalItems = useCartStore((s) => s.totalItems())
+  const totalWeight = useCartStore((s) => s.totalWeight())
   const { user, firebaseEnabled } = useAuth()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [authOpen, setAuthOpen] = useState(false)
@@ -27,7 +27,7 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-white/5 bg-evergreen/90 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-[#071510]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-6">
           <Link to="/" className="flex items-center gap-3">
             <img
@@ -109,15 +109,15 @@ export function Header() {
 
             <Link
               to="/build"
-              aria-label={`Shopping cart, ${totalItems} items`}
+              aria-label={`Shopping cart, ${totalWeight.toFixed(1)} kg`}
               className="relative flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-cream/60 transition hover:border-gold/30 hover:text-gold"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
               </svg>
-              {totalItems > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-gold text-[10px] font-bold text-evergreen">
-                  {totalItems}
+              {totalWeight > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-0.5 text-[9px] font-bold text-evergreen">
+                  {totalWeight >= 10 ? '10+' : totalWeight.toFixed(0)}
                 </span>
               )}
             </Link>
@@ -136,7 +136,7 @@ export function Header() {
         </div>
       </header>
 
-      <MobileNav open={mobileOpen} onClose={() => setMobileOpen(false)} />
+      <MobileNav open={mobileOpen} onClose={() => setMobileOpen(false)} onSignIn={() => setAuthOpen(true)} />
       <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
     </>
   )

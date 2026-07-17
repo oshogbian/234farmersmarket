@@ -4,12 +4,18 @@ import { productsMock } from '../data/products.mock'
 import type { Product } from '../types'
 
 function docToProduct(id: string, data: Record<string, unknown>): Product {
+  const weightKg = Number(data.weightKg ?? 0)
+  const price = Number(data.price ?? 0)
+  const pricePerKg =
+    Number(data.pricePerKg ?? 0) || (weightKg > 0 ? price / weightKg : 0)
+
   return {
     id,
     name: String(data.name ?? ''),
     category: data.category as Product['category'],
-    price: Number(data.price ?? 0),
-    weightKg: Number(data.weightKg ?? 0),
+    pricePerKg,
+    price: price || Math.round(pricePerKg * weightKg * 100) / 100,
+    weightKg,
     weightLabel: String(data.weightLabel ?? ''),
     description: String(data.description ?? ''),
     image: String(data.image ?? ''),

@@ -7,10 +7,11 @@ When Blender models are ready, export optimized `.glb` files here:
 | File | Description |
 |---|---|
 | `box.glb` | Branded delivery box with open/close lid animation |
-| `smoked-catfish.glb` | Vacuum-sealed smoked catfish package |
-| `stockfish.glb` | Stockfish package |
-| `dried-peppers.glb` | Dried peppers package |
-| `crayfish.glb` | Crayfish package |
+| `smoked-catfish.glb` | Whole smoked catfish package |
+| `egusi-seeds.glb` | Whole egusi seeds package |
+| `crayfish.glb` | Whole dried crayfish package |
+| `dried-peppers.glb` | Whole dried peppers package |
+| `peeled-beans.glb` | Whole peeled beans package |
 
 ## Export settings
 

@@ -121,6 +121,25 @@ h6 {
   letter-spacing: -0.01em;
 }
 
+@media (max-width: 768px) {
+  .text-display-xl {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+  }
+
+  .text-lead {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+}
+
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.safe-top {
+  padding-top: max(0px, env(safe-area-inset-top));
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

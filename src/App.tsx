@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { AuthProvider } from './context/AuthProvider'
 import { AppInitializer } from './components/layout/AppInitializer'
 import { Layout } from './components/layout/Layout'
+import { ScrollToTop } from './components/layout/ScrollToTop'
 import { Home } from './pages/Home'
 import { Shop } from './pages/Shop'
 import { About } from './pages/About'
@@ -28,6 +29,7 @@ export default function App() {
     <AuthProvider>
       <AppInitializer>
         <BrowserRouter>
+          <ScrollToTop />
           <Routes>
             <Route element={<Layout />}>
               <Route path="/" element={<Home />} />

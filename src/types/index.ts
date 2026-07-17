@@ -10,6 +10,9 @@ export interface Product {
   id: string
   name: string
   category: Exclude<ProductCategory, 'all'>
+  /** USD per kg — primary pricing unit for cart calculations */
+  pricePerKg: number
+  /** Reference pack price in USD (pricePerKg × weightKg) */
   price: number
   weightKg: number
   weightLabel: string
@@ -20,7 +23,7 @@ export interface Product {
 
 export interface CartItem {
   productId: string
-  quantity: number
+  weightKg: number
 }
 
 export interface Category {
@@ -33,9 +36,9 @@ export type OrderStatus = 'pending' | 'confirmed' | 'shipped' | 'delivered' | 'c
 export interface OrderItem {
   productId: string
   name: string
-  quantity: number
-  unitPrice: number
   weightKg: number
+  pricePerKg: number
+  lineTotal: number
 }
 
 export interface ShippingAddress {

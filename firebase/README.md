@@ -69,6 +69,33 @@ When you first visit **My Orders**, Firebase may ask you to create a composite i
 
 Click the link in the browser console error to auto-create it.
 
+## 6. Order email notifications (free)
+
+When a customer places an order, the app emails your inbox via [Web3Forms](https://web3forms.com).
+
+### Setup
+
+1. Create a free access key at [web3forms.com](https://web3forms.com) (use **bloopfishfarm@gmail.com** or your inbox)
+2. Add to `.env`:
+
+```
+VITE_WEB3FORMS_ACCESS_KEY=your-access-key-here
+```
+
+3. Rebuild and deploy:
+
+```bash
+npm run firebase:deploy:hosting
+```
+
+**Note:** Web3Forms may block Firebase `*.web.app` URLs on the free plan. If emails don’t arrive, contact Web3Forms to approve your domain or use a custom domain.
+
+### What you receive
+
+Each email includes order ID, line items, weights, prices, shipping address, phone, and customer email.
+
+If the key is missing, orders still save to Firestore; only the email is skipped.
+
 ## Collections
 
 | Collection | Purpose |

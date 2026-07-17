@@ -27,7 +27,7 @@ export async function createOrder(userId: string, input: CreateOrderInput): Prom
     subtotal: input.subtotal,
     totalWeight: input.totalWeight,
     shipping: input.shipping,
-    status: 'pending',
+    status: 'confirmed',
     createdAt: serverTimestamp(),
   })
 

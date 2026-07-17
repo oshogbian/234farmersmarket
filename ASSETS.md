@@ -13,7 +13,7 @@ What you **already have** vs what you **still need** for a production-perfect ap
 | `public/images/highlight_*.png` | Icons (available; hero uses SVG icons) |
 | `public/images/builder-reference.png` | Design reference only |
 | `public/images/hero-reference.png` | Design reference only |
-| `public/images/products/*.svg` | Product cards (placeholder graphics) |
+| `public/images/products/*.png` | Product packshots (shop, builder, 3D textures, checkout) |
 
 ---
 

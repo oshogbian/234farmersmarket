@@ -6,7 +6,7 @@ A 3D-animated e-commerce frontend for **234 Farmers Market** — premium African
 
 - **3D Hero** — Floating branded delivery box with product packages (React Three Fiber)
 - **Build Your Own Box** — Interactive three-panel builder with live cart, weight/price tracking, and 3D drop animations
-- **Product Catalog** — 12 mock products across 5 categories with search and filters
+- **Product Catalog** — 5 core products across proteins, staples, and spices with search and filters
 - **Mobile Support** — Tabbed builder layout, 2D fallback when WebGL unavailable
 - **Accessibility** — Reduced motion support, semantic HTML, aria-live cart updates
 

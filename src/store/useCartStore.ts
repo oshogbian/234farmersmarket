@@ -1,21 +1,29 @@
 import { create } from 'zustand'
 import { useProductStore } from './useProductStore'
+import {
+  clampWeight,
+  lineTotal,
+  MAX_WEIGHT_KG,
+  MIN_BOX_WEIGHT_KG,
+  productMinKg,
+  WEIGHT_STEP,
+} from '../lib/weight'
 import type { CartItem } from '../types'
 
-export const MIN_ITEMS = 5
-export const MAX_WEIGHT_KG = 20
+/** @deprecated Use MIN_BOX_WEIGHT_KG — kept for FAQ imports */
+export const MIN_ITEMS = MIN_BOX_WEIGHT_KG
+export { MAX_WEIGHT_KG, MIN_BOX_WEIGHT_KG, WEIGHT_STEP }
 
 interface CartStore {
   items: CartItem[]
-  addItem: (productId: string) => void
+  setItemWeight: (productId: string, weightKg: number) => void
   removeItem: (productId: string) => void
-  updateQuantity: (productId: string, quantity: number) => void
   clearCart: () => void
-  getItemQuantity: (productId: string) => number
-  totalItems: () => number
+  getItemWeight: (productId: string) => number
+  totalLines: () => number
   totalWeight: () => number
   subtotal: () => number
-  itemsRemaining: () => number
+  weightRemaining: () => number
   isValid: () => boolean
   isNearCapacity: () => boolean
   isOverCapacity: () => boolean
@@ -24,20 +32,28 @@ interface CartStore {
 export const useCartStore = create<CartStore>((set, get) => ({
   items: [],
 
-  addItem: (productId) => {
+  setItemWeight: (productId, weightKg) => {
     const product = useProductStore.getState().getProduct(productId)
     if (!product) return
+
+    const min = productMinKg(product)
+    const normalized = clampWeight(weightKg, min)
+
+    if (normalized <= 0) {
+      get().removeItem(productId)
+      return
+    }
 
     set((state) => {
       const existing = state.items.find((i) => i.productId === productId)
       if (existing) {
         return {
           items: state.items.map((i) =>
-            i.productId === productId ? { ...i, quantity: i.quantity + 1 } : i,
+            i.productId === productId ? { ...i, weightKg: normalized } : i,
           ),
         }
       }
-      return { items: [...state.items, { productId, quantity: 1 }] }
+      return { items: [...state.items, { productId, weightKg: normalized }] }
     })
   },
 
@@ -47,51 +63,34 @@ export const useCartStore = create<CartStore>((set, get) => ({
     }))
   },
 
-  updateQuantity: (productId, quantity) => {
-    if (quantity <= 0) {
-      get().removeItem(productId)
-      return
-    }
-    set((state) => ({
-      items: state.items.map((i) =>
-        i.productId === productId ? { ...i, quantity } : i,
-      ),
-    }))
-  },
-
   clearCart: () => set({ items: [] }),
 
-  getItemQuantity: (productId) => {
-    return get().items.find((i) => i.productId === productId)?.quantity ?? 0
+  getItemWeight: (productId) => {
+    return get().items.find((i) => i.productId === productId)?.weightKg ?? 0
   },
 
-  totalItems: () => {
-    return get().items.reduce((sum, i) => sum + i.quantity, 0)
-  },
+  totalLines: () => get().items.length,
 
   totalWeight: () => {
-    const getProduct = useProductStore.getState().getProduct
-    return get().items.reduce((sum, item) => {
-      const product = getProduct(item.productId)
-      return sum + (product?.weightKg ?? 0) * item.quantity
-    }, 0)
+    return get().items.reduce((sum, item) => sum + item.weightKg, 0)
   },
 
   subtotal: () => {
     const getProduct = useProductStore.getState().getProduct
     return get().items.reduce((sum, item) => {
       const product = getProduct(item.productId)
-      return sum + (product?.price ?? 0) * item.quantity
+      if (!product) return sum
+      return sum + lineTotal(product, item.weightKg)
     }, 0)
   },
 
-  itemsRemaining: () => {
-    return Math.max(0, MIN_ITEMS - get().totalItems())
+  weightRemaining: () => {
+    return Math.max(0, MIN_BOX_WEIGHT_KG - get().totalWeight())
   },
 
   isValid: () => {
     const state = get()
-    return state.totalItems() >= MIN_ITEMS && !state.isOverCapacity()
+    return state.totalWeight() >= MIN_BOX_WEIGHT_KG && !state.isOverCapacity()
   },
 
   isNearCapacity: () => {
@@ -104,6 +103,11 @@ export const useCartStore = create<CartStore>((set, get) => ({
   },
 }))
 
-export function formatNaira(amount: number): string {
-  return `₦${amount.toLocaleString('en-NG')}`
+export function formatUsd(amount: number): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(amount)
 }
